@@ -1,6 +1,6 @@
 # IdentificaCRT — Regime de Tributação via XML (NF-e / NFC-e)
 
-Site estático de arquivo único (`index.html`) que identifica o **regime de tributação do emitente** a partir do `<CRT>` e do `<tpRegimeIBSCBS>` dos XMLs de NF-e (modelo 55) e NFC-e (modelo 65), conforme a **NT 2026.005 v1.00** (produção em 16/11/2026). Sem backend, sem instalação: tudo roda no navegador e nenhum XML sai da máquina.
+Site estático (`index.html` + `styles.css` + `assets/app.js`) que identifica o **regime de tributação do emitente** a partir do `<CRT>` e do `<tpRegimeIBSCBS>` dos XMLs de NF-e (modelo 55) e NFC-e (modelo 65), conforme a **NT 2026.005 v1.00** (produção em 16/11/2026). Sem backend, sem instalação: tudo roda no navegador e nenhum XML sai da máquina.
 
 ## Como identifica
 
@@ -40,17 +40,25 @@ Por nota, o site aponta as rejeições 1275, 1276, 1277 e 1284, o MEI que inform
 ## Testes
 
 ```bash
-node test/classify.test.js
+node test/classify.test.js     # lógica fiscal (matriz CRT × tp + conferência NT, incl. tp null do parse)
+python scripts/test_dados.py   # regressão estrutural (sem CDN, versão única, a11y)
+# CI (.github/workflows/ci.yml): sintaxe JS + os dois comandos acima
 ```
 
-Cobre a matriz CRT × `tpRegimeIBSCBS`, o campo `regime_ibs_cbs` e as regras de conferência. Não tem dependências.
+A versão dos assets aparece em quatro pontos: `<meta name="asset-v">` no `index.html`, URLs `?v=` de `styles.css`/`assets/app.js` no HTML e `VERSION` no `sw.js`. Ícones são SVG inline (sem Font Awesome) e a fonte Plus Jakarta Sans é auto-hospedada em `assets/fonts/`.
 
 ## Arquivos
 
 | Arquivo | Descrição |
 | --- | --- |
-| `index.html` | O site completo (HTML + CSS + JS em um só arquivo) |
+| `index.html` | Marcação da página |
+| `styles.css` | CSS customizado |
+| `assets/app.js` | Lógica (parse dos XMLs, classificação, conferência NT, exportação) |
+| `assets/fonts/` | Plus Jakarta Sans variável auto-hospedada |
+| `sw.js` / `site.webmanifest` | Service worker (shell offline) e PWA |
+| `logo.svg` / `favicon.svg` / `*.png` | Marca |
 | `test/classify.test.js` | Testes da classificação e da conferência |
+| `scripts/test_dados.py` | Regressão estrutural |
 | `README.md` | Esta documentação |
 
 ## Privacidade

@@ -3,8 +3,7 @@ const fs = require('fs');
 const vm = require('vm');
 const path = require('path');
 
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
+const script = fs.readFileSync(path.join(__dirname, '..', 'assets', 'app.js'), 'utf8');
 
 function el() {
   return { textContent: '', value: '', innerHTML: '', style: {}, disabled: false,
@@ -68,6 +67,7 @@ tem('tp=2 sem cAtivSN', c({ cAtiv: [] }), 'cAtivSN ausente');
 tem('tp=3 com gIBSSN', c({ tp: '3', temIBSSN: true }), 'gIBSSN');
 vazio('tp=3 só gCBSSN', c({ tp: '3', temIBSSN: false }));
 tem('CRT 2 sem tp com gIBSSN', c({ crt: '2', tp: '', temIBSSN: true }), 'gIBSSN');
+tem('CRT 2 tp null (parse real) com gIBSSN', c({ crt: '2', tp: null, temIBSSN: true }), 'gIBSSN');
 tem('tp=1 com gTribSN', c({ crt: '1', tp: '1', temIBSSN: false }), 'gTribSN não deve');
 tem('tp=4 com gTribSN', c({ tp: '4', temIBSSN: false }), 'gTribSN não deve');
 vazio('tp=1 limpo', c({ crt: '1', tp: '1', cAtiv: ['01'], hasItem: false, gTot: false, temIBSSN: false }));

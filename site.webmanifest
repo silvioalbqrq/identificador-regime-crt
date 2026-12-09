@@ -1,0 +1,20 @@
+{
+  "name": "IdentificaCRT — Regime de Tributação via XML",
+  "short_name": "IdentificaCRT",
+  "description": "Identifique o CRT e o regime regular do IBS/CBS lendo XMLs de NF-e/NFC-e localmente (NT 2026.005), sem enviar arquivos.",
+  "id": "./",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e4ecf6",
+  "theme_color": "#0b1f3a",
+  "orientation": "any",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "android-chrome-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "android-chrome-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
