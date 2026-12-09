@@ -442,7 +442,7 @@ document.getElementById('btnCSV').addEventListener('click',function(){
 
 
 /* Service worker ocioso (pos-load): offline e extra, nao compete com a abertura. */
-if ('serviceWorker' in navigator) {
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {
     const registrarSW = () => {
         if ('requestIdleCallback' in window) {
             window.requestIdleCallback(() => navigator.serviceWorker.register('sw.js').catch(() => {}), { timeout: 4000 });
