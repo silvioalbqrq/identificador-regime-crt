@@ -358,7 +358,7 @@ function renderTable(){
       if(d.pisCST){var cs=document.createElement('div');cs.className='emit-sub';cs.textContent='CST '+d.pisCST;tp.appendChild(cs)}
     }else if(temCBS){
       var cb=document.createElement('span');cb.className='pis-chip';cb.textContent='CBS '+fmtPIS(d.pCBS);
-      cb.title='CBS (pCBS) — PIS/COFINS extintos a partir de 2027'+(d.cbsCST?' • CST CBS: '+d.cbsCST:'');tp.appendChild(cb);
+      cb.title='CBS (pCBS) — cobrança de CBS/IBS a partir de 01/03/2027'+(d.cbsCST?' • CST CBS: '+d.cbsCST:'');tp.appendChild(cb);
       if(d.cbsCST){var cv=document.createElement('div');cv.className='emit-sub';cv.textContent='CST '+d.cbsCST;tp.appendChild(cv)}
     }else{tp.textContent='—'}
     if(temPIS&&temCBS){var mx=document.createElement('div');mx.className='emit-sub';mx.textContent='CBS '+fmtPIS(d.pCBS);tp.appendChild(mx)}

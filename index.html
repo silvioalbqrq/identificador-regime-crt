@@ -6,13 +6,13 @@
 <title>IdentificaCRT — Regime de Tributação via XML (NT 2026.005)</title>
 <meta name="description" content="Identifique o regime de tributação (CRT 1, 2, 3, 4/MEI e regime regular do IBS/CBS) lendo XMLs de NF-e/NFC-e localmente, conforme a NT 2026.005 — sem enviar arquivos.">
 <meta name="color-scheme" content="light">
-<meta name="asset-v" content="20261209b">
+<meta name="asset-v" content="20261229">
 <link rel="canonical" href="https://silvioalbqrq.github.io/identificador-regime-crt/">
-<link rel="icon" href="favicon.svg?v=20261209b" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=20261229" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=20261209b">
+<link rel="stylesheet" href="styles.css?v=20261229">
 <meta name="theme-color" content="#0b1f3a">
 </head>
 <body>
@@ -21,7 +21,7 @@
 <header class="topbar no-print">
   <div class="wrap topbar-inner">
     <a class="brand" href="#upload">
-      <img class="brand-mark" src="logo.svg?v=20261209b" width="38" height="38" alt="">
+      <img class="brand-mark" src="logo.svg?v=20261229" width="38" height="38" alt="">
       <span class="brand-text"><strong>IdentificaCRT</strong><small>regime de tributação por XML</small></span>
     </a>
     <nav class="nav" aria-label="Seções">
@@ -115,9 +115,9 @@
         Sem o tp, o Simples apura IBS/CBS pela sistemática própria (gTribSN) e o crédito do adquirente fica limitado ao
         IBS/CBS destacado (art. 23 da LC 123/06). O MEI (CRT 4) não destaca IBS/CBS.
         <br>O <b>PIS</b> continua exibido apenas como <b>indício</b> de Lucro Presumido (0,65%) ou Real (1,65%) quando o CRT é 3 sem
-        tpRegimeIBSCBS — a NT 2026.005 não define o regime pelo PIS. Com a extinção do PIS/COFINS em 31/12/2026, a coluna passa a
-        exibir a <b>CBS (pCBS)</b> nas notas de 2027 em diante; a classificação nunca depende desse campo.
-        <br><b>A partir de 2027</b> — com o fim do PIS/COFINS e a CBS cheia (referência de 11,34%) — a identificação continua a mesma:
+        tpRegimeIBSCBS — a NT 2026.005 não define o regime pelo PIS. <b>Atualizado em 29/12/2026:</b> a cobrança de CBS/IBS começa só em <b>01/03/2027</b>; até <b>28/02/2027</b> valem os tributos atuais e a empresa do <b>Simples puro</b> (sem opção pelo regime regular do IBS/CBS) não tem destaque obrigatório de IBS/CBS;
+        em 2027, as alíquotas são <b>CBS de 10,4% + IBS de 0,1%</b> (Resolução do Senado nº 61/2026). A coluna exibe a <b>CBS (pCBS)</b> quando informada no XML; a classificação nunca depende desse campo.
+        <br><b>A partir de 01/03/2027</b> — marco de cobrança de CBS/IBS — a identificação continua a mesma:
         <b>CRT + tpRegimeIBSCBS</b>. Está no <b>regime regular do IBS/CBS</b> o emitente <b>CRT 3</b> (tp 2, 3, 4 ou ausente) e o
         <b>CRT 1/2 com tp=1</b>; o <b>CRT 1/2 sem tp</b> fica no regime do Simples (gTribSN) e o <b>MEI</b> não informa IBS/CBS.
         Use o filtro <b>“Regime Regular do IBS/CBS (todos)”</b> para listar todos os emitentes do regime regular.
@@ -200,7 +200,7 @@
   <div class="wrap footer-grid">
     <div>
       <p class="brand">
-        <img class="brand-mark" src="logo.svg?v=20261209b" width="38" height="38" alt="">
+        <img class="brand-mark" src="logo.svg?v=20261229" width="38" height="38" alt="">
         <span class="brand-text"><strong>IdentificaCRT</strong></span>
       </p>
       <p>Leitura local de NF-e e NFC-e que identifica o regime de tributação pelo CRT combinado ao tpRegimeIBSCBS — nenhum arquivo é enviado para servidor.</p>
@@ -219,6 +219,6 @@
 
 <div class="toast" id="toast" role="status"></div>
 
-<script defer src="assets/app.js?v=20261209b"></script>
+<script defer src="assets/app.js?v=20261229"></script>
 </body>
 </html>
