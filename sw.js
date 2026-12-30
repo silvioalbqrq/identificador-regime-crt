@@ -1,6 +1,6 @@
 /* Service worker — cache do shell para uso offline (app 100% local).
    Ao publicar uma nova versão, atualize VERSION junto com <meta name="asset-v">. */
-const VERSION = "20261229";
+const VERSION = "20261230";
 const SHELL = `crt-shell-${VERSION}`;
 
 const CORE = [
